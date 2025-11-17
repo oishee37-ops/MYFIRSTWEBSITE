@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar Savings Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: auto; }
+    .card { border: 1px solid #ddd; padding: 20px; border-radius: 10px; }
+    input, select { width: 100%; padding: 10px; margin: 10px 0; }
+    button { padding: 10px 20px; cursor: pointer; }
+    .result { margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Solar Panel Savings Calculator</h2>
+
+  <div class="card">
+    <label>Average Monthly Electricity Usage (kWh)</label>
+    <input type="number" id="usage" placeholder="e.g., 350" />
+
+    <label>Solar System Size (kW)</label>
+    <input type="number" id="size" placeholder="e.g., 3" />
+
+    <label>Electricity Rate (৳ per kWh)</label>
+    <input type="number" id="rate" placeholder="e.g., 8" />
+
+    <button onclick="calculateSavings()">Calculate Savings</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function calculateSavings() {
+      const usage = parseFloat(document.getElementById('usage').value);
+      const size = parseFloat(document.getElementById('size').value);
+      const rate = parseFloat(document.getElementById('rate').value);
+
+      if (isNaN(usage) || isNaN(size) || isNaN(rate)) {
+        document.getElementById('result').textContent = 'Please fill all fields correctly.';
+        return;
+      }
+
+      // Average Bangladesh sunlight = ~4.5 hours/day
+      const dailyProduction = size * 4.5;
+      const monthlyProduction = dailyProduction * 30;
+
+      const offset = Math.min(monthlyProduction, usage);
+      const savings = offset * rate;
+
+      document.getElementById('result').innerHTML = `
+        Estimated Monthly Savings: ৳${savings.toFixed(2)} <br>
+        Solar Energy Offset: ${offset.toFixed(2)} kWh/month
+      `;
+    }
+  </script>
+</body>
+</html>
